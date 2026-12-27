@@ -2633,6 +2633,23 @@ function initPreloader() {
 
     document.body.style.overflow = 'hidden';
 
+    // Reduced motion: show the name still, then fade out. No moving letters.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        [...wordChars, ...subChars].forEach(el => {
+            el.style.opacity   = '1';
+            el.style.transform = 'none';
+        });
+        setTimeout(() => {
+            pre.style.transform = 'none';
+            pre.classList.add('out');
+            setTimeout(() => {
+                pre.style.display = 'none';
+                document.body.style.overflow = '';
+            }, 600);
+        }, 650);
+        return;
+    }
+
     // Set transitions up-front so each letter animates rather than snaps.
     wordChars.forEach(el => {
         el.style.transition = 'opacity 0.5s ease, transform 0.55s cubic-bezier(0.16,1,0.3,1)';
